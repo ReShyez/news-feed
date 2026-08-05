@@ -1,8 +1,11 @@
-interface NewsItem {
-    id: number;
+export type NewsSource = 'mos' | 'lenta';
+
+export interface NewsItem {
+    id: string;
     title: string;
     description: string;
-    image_url: string;
-    source_url: string;
-    created_at: string;
+    imageUrl?: string;
+    link: string;
+    source: NewsSource;
+    publishedAt: string;
 }
