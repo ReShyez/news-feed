@@ -9,3 +9,15 @@ export interface NewsItem {
     source: NewsSource;
     publishedAt: string;
 }
+
+export interface NewsPagination {
+    page: number
+    pageSize: number
+    totalItems: number
+    totalPages: number
+}
+
+export interface NewsResponse {
+    items: NewsItem[]
+    pagination: NewsPagination
+}
