@@ -1,7 +1,10 @@
 <template>
   <ul v-if="total" class="pagination-list">
-    <li v-for="item in totalPages" class="pagination-list__item">
-      <NuxtLink :to="`/news/${item}`" class="pagination-list__link" :class="item == current ? 'pagination-list__link-active' : ''">
+    <li v-for="item in totalPages" class="pagination-list__item" :key="item">
+      <NuxtLink :to="{
+        path: `/news/${item}`,
+        query: route.query,
+      }" class="pagination-list__link" :class="item === current ? 'pagination-list__link-active' : ''">
         {{ item }}
       </NuxtLink>
 
@@ -11,11 +14,15 @@
 </template>
 
 <script setup lang="ts">
-
 const props = defineProps<{
   current: number;
+
   total: number;
+
+  source?: string;
 }>();
+
+const route = useRoute();
 
 const totalPages = computed(() => {
   return Array.from({ length: props.total }, (_, i) => i + 1);
@@ -36,7 +43,7 @@ const totalPages = computed(() => {
     font-weight: 700;
 
     &-active {
-      color: #0029FF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ;
+      color: #0029FF;
     }
   }
 }
