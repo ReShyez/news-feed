@@ -1,11 +1,16 @@
 <template>
   <ul v-if="total" class="pagination-list">
-    <li v-for="item in totalPages" class="pagination-list__item" :key="item">
-      <NuxtLink :to="{
-        path: `/news/${item}`,
-        query: route.query,
-      }" class="pagination-list__link" :class="item === current ? 'pagination-list__link-active' : ''">
+    <li v-for="(item, index) in visiblePages" :key="`${item}-${index}`">
+      <span v-if="item === '...'" class="pagination-list__dots"> ... </span>
+
+      <NuxtLink v-else
+                :to="{ path: `/news/${item}`, query: route.query}"
+                class="pagination-list__link"
+                :class="item === current ? 'pagination-list__link-active' : ''"
+      >
+
         {{ item }}
+
       </NuxtLink>
 
     </li>
@@ -27,6 +32,29 @@ const route = useRoute();
 const totalPages = computed(() => {
   return Array.from({ length: props.total }, (_, i) => i + 1);
 })
+
+const visiblePages = computed(() => {
+  const pages = totalPages.value;
+
+  if (pages.length <= 5) {
+    return pages;
+  }
+
+  const start = Math.min(
+      Math.max(props.current - 2, 0),
+      pages.length - 5
+  );
+
+  const visible = pages.slice(start, start + 4);
+  const last = pages[pages.length - 1];
+
+  // если дошли почти до конца — многоточие уже не нужно
+  if (visible[visible.length - 1] === last - 1) {
+    return [...visible, last];
+  }
+
+  return [...visible, '...', last];
+});
 </script>
 
 
@@ -45,6 +73,11 @@ const totalPages = computed(() => {
     &-active {
       color: #0029FF;
     }
+  }
+
+  &__dots {
+    font-size: 18px;
+    font-weight: 700;
   }
 }
 </style>
