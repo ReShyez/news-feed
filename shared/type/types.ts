@@ -18,6 +18,8 @@ export interface NewsPagination {
 }
 
 export interface NewsResponse {
-    items: NewsItem[]
-    pagination: NewsPagination
+    items: NewsItem[];
+    pagination: NewsPagination;
 }
+
+export type ViewMode = 'grid' | 'list';
