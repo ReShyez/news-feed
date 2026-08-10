@@ -48,9 +48,8 @@ const props = defineProps<{
     flex-direction: column;
     padding: 30px 30px 0 30px;
     background-color: #FFFFFF;
-    box-shadow:
-        0 1px 4px rgb(0 0 0 / 5%),
-        0 2px 4px rgb(0 0 0 / 5%);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 5%),
+    0 2px 4px rgb(0 0 0 / 5%);
 
     &__mode {
       &_list {
@@ -67,12 +66,13 @@ const props = defineProps<{
       flex-direction: row;
       gap: 30px;
 
-      @media( max-width: 768px) {
+      @media ( max-width: 768px) {
         flex-direction: column;
         gap: 20px;
       }
 
     }
+
     &__info {
       display: flex;
       flex-direction: column;
@@ -83,7 +83,7 @@ const props = defineProps<{
       width: 200px;
       height: 100px;
 
-      @media( max-width: 768px) {
+      @media ( max-width: 768px) {
         width: 100%;
         height: auto;
       }
@@ -112,14 +112,21 @@ const props = defineProps<{
     }
 
     &__footer {
+      margin-top: auto;
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       color: #dcdcdc;
     }
-
-
-
-
   }
+    @media (min-width: 768px) {
+      .news-card__mode_list .news-card__action {
+        display: none;
+      }
+
+      .news-card__mode_list .news-card__footer {
+        margin-top: 35px;
+      }
+    }
+
 </style>
