@@ -121,7 +121,6 @@ onMounted(() => {
     @media (max-width: 768px) {
       flex-direction: column;
       align-items: start;
-
     }
   }
 
@@ -136,8 +135,13 @@ onMounted(() => {
     font-size: 36px;
     width: fit-content;
 
+    @media (min-width: 768px) and (max-width: 1060px) {
+      width: min-content;
+    }
+
     @media (max-width: 768px) {
       font-size: 26px;
+      width: fit-content;
     }
   }
 
