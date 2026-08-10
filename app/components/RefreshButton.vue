@@ -23,6 +23,16 @@ const refreshPage = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.5);
+  box-shadow:
+      0 1px 4px rgb(0 0 0 / 5%),
+      0 2px 4px rgb(0 0 0 / 5%);
+
+  &:focus-visible {
+    border: none;
+    outline: none;
+    box-shadow:
+        0 2px 4px rgb(0 0 0 / 5%),
+        0 4px 4px rgb(0 41 255 / 5%);
+  }
 }
 </style>
