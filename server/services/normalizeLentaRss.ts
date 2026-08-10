@@ -28,6 +28,6 @@ export function normalizeLentaNews (items: lentaNewsRss[] ) : NewsItem[] {
             source: 'lenta',
             publishedAt: normalizeDate(item.pubDate),
         }
-    })
+    });
 
 }
