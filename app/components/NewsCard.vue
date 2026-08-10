@@ -2,8 +2,11 @@
   <a :href="news.link" target="_blank">
     <article class="news-card" :class="`news-card__mode_${viewMode}`">
       <div class="news-card__content" :class="`news-card__content_${viewMode}`">
-        <img v-if="news.imageUrl && viewMode=== 'list'" :src="news.imageUrl"
-             :alt="news.title" class="news-card__image"/>
+        <div class="news-card__image">
+          <img v-if="news.imageUrl && viewMode=== 'list'" :src="news.imageUrl"
+               :alt="news.title" class="news-card__image-url"/>
+        </div>
+
 
         <div class="news-card__info">
           <h2 class="news-card__title">
@@ -94,11 +97,19 @@ const formatDate = computed(() => {
     &__image {
       width: 200px;
       height: 100px;
+      flex-shrink: 0;
 
       @media ( max-width: 768px) {
         width: 100%;
-        height: auto;
+        height: 100%;
+        aspect-ratio: 2 / 1;
       }
+    }
+
+    &__image-url {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     &__title {
