@@ -9,7 +9,7 @@
 <style lang="postcss">
 .default-layout {
   min-height: 100dvh;
-  padding: 36px 170px;
+  padding: 40px clamp(20px, calc(14.778vw - 42.808px), 170px);
 
   &__container {
     width: 100%;
@@ -17,8 +17,5 @@
     margin-inline: auto;
   }
 
-  @media (max-width: 767px) {
-    padding: 36px 20px;
-  }
 }
 </style>
