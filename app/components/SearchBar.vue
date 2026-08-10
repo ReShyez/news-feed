@@ -11,30 +11,30 @@
 <script setup lang="ts">
 import { debounce } from '~/utils/helpers/debounce/debounce'
 
-const route = useRoute()
+const route = useRoute();
 
 const searchData = ref(
     typeof route.query.q === 'string'
         ? route.query.q
         : ''
-)
+);
 
 const goSearch = debounce(() => {
-  const nextQuery = { ...route.query }
+  const nextQuery = { ...route.query };
 
-  const search = searchData.value.trim()
+  const search = searchData.value.trim();
 
   if (search) {
-    nextQuery.q = search
+    nextQuery.q = search;
   } else {
-    delete nextQuery.q
+    delete nextQuery.q;
   }
 
   navigateTo({
     path: '/news/1',
     query: nextQuery,
   })
-}, 600)
+}, 600);
 </script>
 
 <style lang="postcss">
@@ -42,6 +42,11 @@ const goSearch = debounce(() => {
   position: relative;
   display: block;
   width: 321px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+
+  }
 
   &__input {
     padding: 10px;
