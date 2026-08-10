@@ -1,0 +1,125 @@
+<template>
+  <a :href="news.link" target="_blank">
+    <article class="news-card" :class="`news-card__mode_${viewMode}`">
+      <div class="news-card__content" :class="`news-card__content_${viewMode}`">
+        <img v-if="news.imageUrl && viewMode=== 'list'" :src="news.imageUrl"
+             :alt="news.title" class="news-card__image"/>
+
+        <div class="news-card__info">
+          <h2 class="news-card__title">
+            {{ news.title }}
+          </h2>
+
+          <p class="news-card__description">
+            {{ news.description }}
+            Принять участие в опросах могут жители Южного, Восточного и Юго-западного административных округов.
+          </p>
+        </div>
+
+      </div>
+
+      <span class="news-card__action">
+        Подробнее
+      </span>
+
+      <div class="news-card__footer">
+        <span class="news-card__source">www.mos.ru</span>
+        <span class="news-card__date">12.01.2020</span>
+      </div>
+
+    </article>
+  </a>
+</template>
+
+<script setup lang="ts">
+import type { NewsItem, ViewMode } from "#shared/type/types"
+
+const props = defineProps<{
+  news: NewsItem;
+  viewMode: ViewMode;
+}>();
+
+</script>
+
+<style lang="postcss">
+  .news-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 30px 0 30px;
+    background-color: #FFFFFF;
+    box-shadow:
+        0 1px 4px rgb(0 0 0 / 5%),
+        0 2px 4px rgb(0 0 0 / 5%);
+
+    &__mode {
+      &_list {
+        padding-bottom: 4px;
+      }
+
+      &_grid {
+        padding-bottom: 16px;
+      }
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+
+      @media( max-width: 768px) {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+    }
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &__image {
+      width: 200px;
+      height: 100px;
+
+      @media( max-width: 768px) {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &__title {
+      font-size: 18px;
+      line-height: 22px;
+      color: #0029ff;
+    }
+
+    &__description {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    &__source {
+      text-decoration: underline;
+    }
+
+    &__action {
+      margin-block: 20px;
+      font-size: 14px;
+      color: #0029ff;
+      text-decoration: underline;
+    }
+
+    &__footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      color: #dcdcdc;
+    }
+
+
+
+
+  }
+</style>
