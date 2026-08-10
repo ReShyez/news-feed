@@ -10,9 +10,9 @@
             {{ news.title }}
           </h2>
 
-          <p class="news-card__description">
+          <p v-if="news.description" class="news-card__description">
             {{ news.description }}
-            Принять участие в опросах могут жители Южного, Восточного и Юго-западного административных округов.
+
           </p>
         </div>
 
@@ -23,8 +23,8 @@
       </span>
 
       <div class="news-card__footer">
-        <span class="news-card__source">www.mos.ru</span>
-        <span class="news-card__date">12.01.2020</span>
+        <span class="news-card__source">{{ source }}</span>
+        <span class="news-card__date">{{ formatDate }}</span>
       </div>
 
     </article>
@@ -39,6 +39,18 @@ const props = defineProps<{
   viewMode: ViewMode;
 }>();
 
+const source = computed(() => {
+  switch (props.news.source) {
+    case "lenta":
+      return 'www.lenta.ru'
+    case "mos":
+      return 'www.mos.ru'
+  }
+});
+
+const formatDate = computed(() => {
+  return new Date(props.news.publishedAt).toLocaleDateString('ru-RU');
+})
 </script>
 
 <style lang="postcss">
