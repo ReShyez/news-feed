@@ -14,8 +14,8 @@ export default defineEventHandler(async (event) :Promise<NewsResponse>   => {
     const parser = new XMLParser(options);
     const query = getQuery(event);
     const parsedPage = Number(query.page);
-    const parsedSource = String(query.source);
-
+    const parsedSource = typeof query.source === 'string' ? query.source : undefined;
+    const parsedSearchParameters = typeof query.q === 'string' ? query.q.trim() : '';
     const isValidSource =
         parsedSource === 'mos' || parsedSource === 'lenta'
 
@@ -25,19 +25,18 @@ export default defineEventHandler(async (event) :Promise<NewsResponse>   => {
                 responseType: 'text',
             }),
 
-            $fetch<string>('https://www.mos.ru/rss/', {
-                responseType: 'text',
-            }),
+             $fetch<string>('https://www.mos.ru/rss/', {
+                 responseType: 'text',
+             }),
         ]);
 
         const feedLenta = parser.parse(lentaNewsRss);
-        const feedMos = parser.parse(mosNewsRss);
+         const feedMos = parser.parse(mosNewsRss);
 
-
-        const mosNews = normalizeMosNews(feedMos.rss.channel.item);
+         const mosNews = normalizeMosNews(feedMos.rss.channel.item);
         const lentaNews = normalizeLentaNews(feedLenta.rss.channel.item);
 
-        const news = [...lentaNews, ...mosNews ].sort((firstNews, secondNews) =>
+        const news = [...lentaNews].sort((firstNews, secondNews) =>
             Date.parse(secondNews.publishedAt) -
             Date.parse(firstNews.publishedAt)
         );
@@ -47,17 +46,27 @@ export default defineEventHandler(async (event) :Promise<NewsResponse>   => {
             return item.source === parsedSource;
         }) : news;
 
+        const filterQuery = parsedSearchParameters
+            ? filteredItems.filter((item) => {
+                const search = parsedSearchParameters.trim().toLowerCase()
+
+                return (
+                    item.title.toLowerCase().includes(search) ||
+                    item.description.toLowerCase().includes(search)
+                )
+            })
+            : filteredItems
 
         //высчитываем пагинацию
-        const pageSize = 10;
+        const pageSize = 4;
 
         const requestedPage = (Number.isInteger(parsedPage) && parsedPage > 0) ? parsedPage : 1;
-        const totalItems = filteredItems.length;
+        const totalItems = filterQuery.length;
         const totalPages = Math.ceil(totalItems / pageSize);
         const currentPage = Math.min(requestedPage, totalPages);
         const startIndex = (currentPage - 1) * pageSize;
         const endIndex = startIndex + pageSize
-        const currentItems = filteredItems.slice(startIndex, endIndex)
+        const currentItems = filterQuery.slice(startIndex, endIndex)
 
 
         return {

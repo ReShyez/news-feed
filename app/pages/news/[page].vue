@@ -9,7 +9,7 @@
     </p>
 
     <template v-else-if="newsData && newsStore.init">
-      <section class="news-page">
+      <main class="news-page">
 
         <header class="news-page__header">
           <div class="news-page__header-content">
@@ -46,13 +46,13 @@
 
         </article>
 
+        <footer class="news-page__footer">
+          <PaginationBar :total="newsData.pagination.totalPages" :current="newsData.pagination.page" :source="source"/>
 
-      </section>
+        </footer>
+      </main>
 
-      <footer class="news-page__footer">
-        <PaginationBar :total="newsData.pagination.totalPages" :current="newsData.pagination.page" :source="source"/>
 
-      </footer>
 
     </template>
 

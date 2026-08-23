@@ -1,5 +1,5 @@
 <template>
-  <ul v-if="total" class="pagination-list">
+  <ul v-if="total > 1" class="pagination-list">
     <li v-for="(item, index) in visiblePages" :key="`${item}-${index}`">
       <span v-if="item === '...'" class="pagination-list__dots"> ... </span>
 
